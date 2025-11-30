@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jacob Nory — Interactive Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#f5f2e8; /* soft beige */
+      --bg2:#eaf6fb; /* very light blue */
+      --text:#2a2d33; /* charcoal */
+      --muted:#626873; /* secondary text */
+      --accent:#5CA8D3; /* calm blue */
+      --card:#ffffffcc; /* translucent card */
+      --border:#e7eaee;
+      --shadow:0 10px 30px rgba(28,38,60,.12);
+      --radius:18px;
+    }
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 900px at 0% 0%, var(--bg1), transparent 70%),
+        linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 100%);
+      background-attachment:fixed;
+    }
+    .container{max-width:1100px;margin:0 auto;padding:32px 20px 80px}
+
+    /* Header */
+    header{text-align:center;padding:28px 0 8px}
+    .name{font-size:clamp(28px,6vw,44px);font-weight:700;letter-spacing:.3px;margin:0}
+    .contact{margin:8px 0 0;color:var(--muted);font-size:14px}
+    .contact a{color:var(--accent);text-decoration:none;border-bottom:1px dotted transparent;transition:.2s}
+    .contact a:hover{border-bottom-color:var(--accent)}
+
+    /* Nav */
+    .nav{
+      position:sticky;
+      top:0;
+      backdrop-filter:saturate(180%) blur(8px);
+      background:rgba(255,255,255,.75);
+      z-index:50;
+      border-bottom:1px solid var(--border)
+    }
+    .nav-inner{
+      max-width:1100px;
+      margin:0 auto;
+      display:flex;
+      gap:8px;
+      justify-content:center;
+      padding:10px 12px
+    }
+    .nav a{
+      color:var(--text);
+      text-decoration:none;
+      padding:8px 12px;
+      border-radius:12px;
+      font-weight:500;
+      font-size:14px;
+    }
+    .nav a:hover,.nav a.active{
+      background:#ffffff80;
+      box-shadow:0 4px 12px rgba(0,0,0,.06)
+    }
+
+    /* Sections */
+    section{margin:42px 0}
+    .section-title{
+      font-size:22px;
+      font-weight:700;
+      margin:0 0 18px;
+      display:flex;
+      align-items:center;
+      gap:10px
+    }
+    .section-title .dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:var(--accent);
+      box-shadow:0 0 0 4px rgba(92,168,211,.18)
+    }
+
+    /* Cards */
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:20px
+    }
+
+    /* Timeline */
+    .timeline{position:relative;margin-left:8px}
+    .timeline:before{
+      content:"";
+      position:absolute;
+      left:20px;
+      top:0;
+      bottom:0;
+      width:3px;
+      background:linear-gradient(to bottom,rgba(92,168,211,.6),rgba(92,168,211,.1));
+      border-radius:2px
+    }
+    .tl-item{
+      position:relative;
+      display:grid;
+      grid-template-columns:40px 1fr;
+      gap:16px;
+      margin:0 0 18px
+    }
+    .tl-bullet:before{
+      content:"";
+      position:absolute;
+      left:8px;
+      top:8px;
+      width:16px;
+      height:16px;
+      background:#fff;
+      border:4px solid var(--accent);
+      border-radius:50%;
+      box-shadow:0 0 0 6px rgba(92,168,211,.12)
+    }
+    .tl-content{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:16px 18px;
+      box-shadow:var(--shadow)
+    }
+    .role{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:15px}
+    .role .title{font-weight:700}
+    .role .company{color:var(--muted);font-weight:500}
+    .dates{color:var(--muted);font-size:13px;margin-top:4px}
+    .summary{margin:10px 0 6px;font-size:14px}
+
+    /* Details */
+    details{margin-top:8px;border-radius:12px}
+    details>summary{
+      list-style:none;
+      cursor:pointer;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      background:var(--accent);
+      color:#fff;
+      padding:8px 12px;
+      border-radius:12px;
+      font-weight:600;
+      font-size:13px;
+      box-shadow:0 8px 18px rgba(92,168,211,.25)
+    }
+    details>summary::-webkit-details-marker{display:none}
+    details[open]>summary{background:#3e93c6}
+    .detail-list{margin:10px 0 0;padding-left:18px;font-size:14px}
+    .detail-list li{margin:6px 0}
+
+    /* Grid */
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .col-6{grid-column:span 12}
+    @media(min-width:800px){.col-6{grid-column:span 6}}
+
+    .project{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:18px;
+      box-shadow:var(--shadow);
+      transition:transform .15s ease;
+      font-size:14px;
+    }
+    .project:hover{transform:translateY(-2px)}
+    .project h3{margin-top:0;font-size:16px}
+    .project a{color:var(--accent);font-weight:600;text-decoration:none;font-size:14px;display:inline-block;margin-top:6px}
+
+    .kvs{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+    .tag{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:13px;
+      color:#1f2a33
+    }
+
+    /* Reveal */
+    .reveal{opacity:0;animation:fadeIn .7s ease forwards}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+    footer{text-align:center;color:var(--muted);padding:32px 0 60px;font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <div class="nav-inner">
+      <a href="#experience" class="active">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#certs">Certifications</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="reveal">
+      <h1 class="name">Jacob Nory</h1>
+      <div class="contact">
+        Miami, FL ·
+        <a href="mailto:JNory97@gmail.com">JNory97@gmail.com</a> ·
+        <a href="tel:+16788609296">678-860-9296</a> ·
+        <a href="https://www.linkedin.com/in/ynory/" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="https://jacobnory.github.io/JacobNoryCV/" target="_blank" rel="noopener">Portfolio</a>
+      </div>
+    </header>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="reveal">
+      <h2 class="section-title"><span class="dot"></span> Professional Experience</h2>
+      <div class="timeline">
+
+        <!-- EZ-CleanGO -->
+        <div class="tl-item">
+          <div class="tl-bullet"></div>
+          <div class="tl-content">
+            <div class="role">
+              <span class="title">Founder</span> ·
+              <span class="company">EZ-CleanGO</span>
+            </div>
+            <div class="dates">March 2025 – Present</div>
+            <p class="summary">
+              Founder of a modern residential & commercial cleaning platform focused on automation, convenience, and scalable operations.
+            </p>
+            <details>
+              <summary>See more</summary>
+              <ul class="detail-list">
+                <li>Built a fully automated platform with multistep booking forms, responsive UI, calendar scheduling systems, and a dynamic service configurator.</li>
+                <li>Integrated Stripe payments and built AWS-based automation workflows (SES/Lambda) for confirmations, customer intake, scheduling, and internal task routing.</li>
+                <li>Designed all service categories, pricing structures, packages, and upsells while optimizing the customer journey for higher conversion and retention.</li>
+                <li>Managed full-cycle business operations, including sales, daily scheduling, vendor coordination, customer support, accounting, and quality control.</li>
+                <li>Developed and executed marketing strategies (local SEO, landing pages, Google Business, social media) to drive customer acquisition and brand awareness.</li>
+                <li>Oversaw hiring and vendor onboarding, handling outreach, negotiations, and relationship management.</li>
+                <li>Operated as a full-stack founder — managing product, marketing, operations, sales, finance, and customer experience single-handedly.</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+
+        <!-- KD Construction -->
+        <div class="tl-item">
+          <div class="tl-bullet"></div>
+          <div class="tl-content">
+            <div class="role">
+              <span class="title">Project Engineer</span> ·
+              <span class="company">KD Construction</span>
+            </div>
+            <div class="dates">May 2024 – August 2025</div>
+            <p class="summary">
+              Supported daily operations, financial accuracy, procurement, and scheduling with a focus on data quality and efficiency.
+            </p>
+            <details>
+              <summary>See more</summary>
+              <ul class="detail-list">
+                <li>Managed high-volume operational data, processing 50+ records weekly and ensuring 100% accuracy in cost coding and documentation.</li>
+                <li>Oversaw procurement cycles and coordinated delivery of materials valued at $10,000+ per week, preventing workflow delays.</li>
+                <li>Reviewed and validated 60+ operational documents to ensure clarity, compliance, and readiness for cross-team use.</li>
+                <li>Collaborated with multiple departments to resolve 30+ workflow or process issues, improving turnaround time and operational efficiency.</li>
+                <li>Produced monthly forward-looking schedules aligned with key milestones and dependencies.</li>
+                <li>Improved internal data collection processes by 90%, reducing forecasting errors by 10% and strengthening reporting reliability.</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+
+        <!-- Lakeshore Engineering -->
+        <div class="tl-item">
+          <div class="tl-bullet"></div>
+          <div class="tl-content">
+            <div class="role">
+              <span class="title">Assistant Project Manager</span> ·
+              <span class="company">Lakeshore Engineering</span>
+            </div>
+            <div class="dates">May 2023 – May 2024</div>
+            <p class="summary">
+              Coordinated day-to-day operations, documentation, and vendor relationships across multiple active projects.
+            </p>
+            <details>
+              <summary>See more</summary>
+              <ul class="detail-list">
+                <li>Coordinated day-to-day operations across six active projects, ensuring alignment with requirements and timely completion of tasks.</li>
+                <li>Managed document review and submission cycles, achieving a 95% approval rate through improved quality control and version management.</li>
+                <li>Conducted regular site and operations check-ins to document progress and maintain accurate reporting.</li>
+                <li>Assisted with cost tracking, budgeting, and schedule development to support ongoing and upcoming initiatives.</li>
+                <li>Led procurement communications and vendor coordination, achieving a 10% cost reduction through strategic negotiation.</li>
+                <li>Supported bidding processes by preparing documentation and coordinating information flow among key team members.</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal">
+      <h2 class="section-title"><span class="dot"></span> Projects</h2>
+
+      <div class="card" style="margin:22px 0 16px"><strong>Personal Projects</strong></div>
+      <div class="grid">
+        <div class="col-6">
+          <div class="project">
+            <h3>Startup: Multi-Step Form Web App</h3>
+            <p>Responsive multi-step flow using HTML, CSS, JS with validation and state management.</p>
+            <a href="https://github.com/JacobNory/Multistep-form" target="_blank" rel="noopener">GitHub Repository →</a>
+            <a href="https://www.ez-cleango.com/booking" target="_blank" rel="noopener">Test it Out!! →</a>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="project">
+            <h3>Statistical Arbitrage Trading Bot</h3>
+            <p>Automated Python pairs-trading bot with live data, stats engine, and order execution; deployed on AWS EC2; Slack notifications.</p>
+            <a href="https://github.com/JacobNory/Statistical-Arbitrage---Trading-Bot.git" target="_blank" rel="noopener">GitHub Repository →</a>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="project">
+            <h3>MMM Strategy — Quant Model</h3>
+            <p>Statistical (mean/median/mode) & volatility-based forecasting; automated pipelines & performance analytics.</p>
+            <a href="https://github.com/JacobNory/MMM-Trading-Strategy.git" target="_blank" rel="noopener">GitHub Repository →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="reveal">
+      <h2 class="section-title"><span class="dot"></span> Education</h2>
+      <div class="grid">
+        <div class="col-6">
+          <div class="project">
+            <h3>Georgia State University — Atlanta, GA</h3>
+            <p><strong>Bachelor of Science</strong> (May 2019 – July 2022)</p>
+            <p>Dean’s List: Spring, Summer, Fall 2020</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="reveal">
+      <h2 class="section-title"><span class="dot"></span> Skills</h2>
+      <div class="card">
+        <div class="kvs">
+          <span class="tag">Project Management</span>
+          <span class="tag">Process Optimization</span>
+          <span class="tag">Resource & Timeline Management</span>
+          <span class="tag">Vendor & Stakeholder Management</span>
+          <span class="tag">Requirements Documentation</span>
+          <span class="tag">Customer Experience</span>
+          <span class="tag">Scheduling & Planning</span>
+          <span class="tag">Stripe Integration</span>
+          <span class="tag">AWS (SES & Lambda)</span>
+          <span class="tag">CRM Systems</span>
+          <span class="tag">Workflow Automation</span>
+          <span class="tag">Data Analysis (Excel/Sheets)</span>
+          <span class="tag">UI/UX Fundamentals</span>
+          <span class="tag">Leadership</span>
+          <span class="tag">Communication</span>
+          <span class="tag">Problem-Solving</span>
+          <span class="tag">Strategic Thinking</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTS -->
+    <section id="certs" class="reveal">
+      <h2 class="section-title"><span class="dot"></span> Certifications</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Project Manager Certification</strong> — Microsoft & LinkedIn (2023)</li>
+          <li><strong>Data Analyst Certification</strong> — Microsoft & LinkedIn (2023)</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>© <span id="year"></span> Jacob Nory · Built for GitHub Pages</footer>
+  </div>
+
+  <script>
+    const links=[...document.querySelectorAll('.nav a')];
+    window.addEventListener('scroll',()=>{
+      const fromTop=window.scrollY+110;
+      links.forEach(link=>{
+        const section=document.querySelector(link.getAttribute('href'));
+        if(section && section.offsetTop<=fromTop && section.offsetTop+section.offsetHeight>fromTop){
+          links.forEach(l=>l.classList.remove('active'));
+          link.classList.add('active');
+        }
+      });
+    });
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
