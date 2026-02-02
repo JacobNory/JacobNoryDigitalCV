@@ -2,397 +2,499 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Jacob Nory — Interactive Resume</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jacob Nory — Digital Resume</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
     :root{
-      --bg1:#f5f2e8; /* soft beige */
-      --bg2:#eaf6fb; /* very light blue */
-      --text:#2a2d33; /* charcoal */
-      --muted:#626873; /* secondary text */
-      --accent:#5CA8D3; /* calm blue */
-      --card:#ffffffcc; /* translucent card */
-      --border:#e7eaee;
-      --shadow:0 10px 30px rgba(28,38,60,.12);
+      /* Lighter palette */
+      --bg0:#F7F9FF;
+      --bg1:#EEF3FF;
+      --card:#FFFFFF;
+      --card2:#FFFFFF;
+      --text:#121826;
+      --muted:#4B5565;
+      --muted2:#6B7280;
+      --border:rgba(18,24,38,.10);
+      --shadow:0 14px 40px rgba(18,24,38,.10);
+
+      --accent:#4F46E5;  /* indigo */
+      --accent2:#059669; /* emerald */
+      --accent3:#0284C7; /* sky */
+
       --radius:18px;
+      --radius2:26px;
     }
+
+    *{box-sizing:border-box}
     html{scroll-behavior:smooth}
     body{
       margin:0;
-      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
       color:var(--text);
       background:
-        radial-gradient(1200px 900px at 0% 0%, var(--bg1), transparent 70%),
-        linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 100%);
+        radial-gradient(1100px 650px at 15% 10%, rgba(79,70,229,.10), transparent 60%),
+        radial-gradient(1000px 650px at 85% 10%, rgba(2,132,199,.10), transparent 60%),
+        radial-gradient(900px 650px at 60% 85%, rgba(5,150,105,.08), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
       background-attachment:fixed;
     }
-    .container{max-width:1100px;margin:0 auto;padding:32px 20px 80px}
 
-    /* Header */
-    header{text-align:center;padding:28px 0 8px}
-    .name{font-size:clamp(28px,6vw,44px);font-weight:700;letter-spacing:.3px;margin:0}
-    .contact{margin:8px 0 0;color:var(--muted);font-size:14px}
-    .contact a{color:var(--accent);text-decoration:none;border-bottom:1px dotted transparent;transition:.2s}
-    .contact a:hover{border-bottom-color:var(--accent)}
+    a{color:inherit}
+    .wrap{max-width:1200px;margin:0 auto;padding:22px 16px 70px}
 
-    /* Nav */
-    .nav{
-      position:sticky;
-      top:0;
-      backdrop-filter:saturate(180%) blur(8px);
-      background:rgba(255,255,255,.75);
-      z-index:50;
-      border-bottom:1px solid var(--border)
-    }
-    .nav-inner{
-      max-width:1100px;
-      margin:0 auto;
-      display:flex;
-      gap:8px;
-      justify-content:center;
-      padding:10px 12px
-    }
-    .nav a{
-      color:var(--text);
-      text-decoration:none;
-      padding:8px 12px;
-      border-radius:12px;
-      font-weight:500;
-      font-size:14px;
-    }
-    .nav a:hover,.nav a.active{
-      background:#ffffff80;
-      box-shadow:0 4px 12px rgba(0,0,0,.06)
-    }
+    .layout{display:grid;grid-template-columns: 340px 1fr;gap:16px;align-items:start}
+    @media (max-width: 980px){.layout{grid-template-columns:1fr}}
 
-    /* Sections */
-    section{margin:42px 0}
-    .section-title{
-      font-size:22px;
-      font-weight:700;
-      margin:0 0 18px;
-      display:flex;
-      align-items:center;
-      gap:10px
-    }
-    .section-title .dot{
-      width:10px;
-      height:10px;
-      border-radius:50%;
-      background:var(--accent);
-      box-shadow:0 0 0 4px rgba(92,168,211,.18)
-    }
-
-    /* Cards */
-    .card{
-      background:var(--card);
+    /* Sidebar */
+    .side{
+      position:sticky; top:16px;
       border:1px solid var(--border);
-      border-radius:var(--radius);
+      border-radius:var(--radius2);
+      background:rgba(255,255,255,.72);
       box-shadow:var(--shadow);
-      padding:20px
+      overflow:hidden;
+      backdrop-filter: blur(10px);
     }
+    @media (max-width: 980px){.side{position:relative;top:auto}}
 
-    /* Timeline */
-    .timeline{position:relative;margin-left:8px}
-    .timeline:before{
-      content:"";
-      position:absolute;
-      left:20px;
-      top:0;
-      bottom:0;
-      width:3px;
-      background:linear-gradient(to bottom,rgba(92,168,211,.6),rgba(92,168,211,.1));
-      border-radius:2px
+    .side-top{
+      padding:20px 18px 14px;
+      border-bottom:1px solid var(--border);
+      background:
+        radial-gradient(700px 220px at 0% 0%, rgba(79,70,229,.14), transparent 65%),
+        radial-gradient(700px 220px at 100% 0%, rgba(2,132,199,.12), transparent 65%);
     }
-    .tl-item{
-      position:relative;
-      display:grid;
-      grid-template-columns:40px 1fr;
-      gap:16px;
-      margin:0 0 18px
-    }
-    .tl-bullet:before{
-      content:"";
-      position:absolute;
-      left:8px;
-      top:8px;
-      width:16px;
-      height:16px;
-      background:#fff;
-      border:4px solid var(--accent);
-      border-radius:50%;
-      box-shadow:0 0 0 6px rgba(92,168,211,.12)
-    }
-    .tl-content{
-      background:#fff;
+    .name{margin:0;font-size:28px;letter-spacing:.2px;line-height:1.1}
+    .title{margin:10px 0 0;color:var(--muted);font-weight:700;font-size:13px;letter-spacing:.15px}
+
+    .side-body{padding:14px 12px 12px}
+    .pill-row{display:flex;flex-wrap:wrap;gap:10px;padding:10px 6px 2px}
+    .pill{
       border:1px solid var(--border);
-      border-radius:16px;
-      padding:16px 18px;
-      box-shadow:var(--shadow)
-    }
-    .role{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:15px}
-    .role .title{font-weight:700}
-    .role .company{color:var(--muted);font-weight:500}
-    .dates{color:var(--muted);font-size:13px;margin-top:4px}
-    .summary{margin:10px 0 6px;font-size:14px}
-
-    /* Details */
-    details{margin-top:8px;border-radius:12px}
-    details>summary{
-      list-style:none;
-      cursor:pointer;
+      background:rgba(255,255,255,.85);
+      padding:9px 11px;
+      border-radius:999px;
+      font-size:12px;
+      color:var(--muted);
       display:inline-flex;
-      gap:10px;
+      gap:8px;
       align-items:center;
-      background:var(--accent);
-      color:#fff;
-      padding:8px 12px;
-      border-radius:12px;
-      font-weight:600;
-      font-size:13px;
-      box-shadow:0 8px 18px rgba(92,168,211,.25)
+      white-space:nowrap;
+    }
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--accent3);box-shadow:0 0 0 4px rgba(2,132,199,.14);flex:none}
+
+    .links{margin-top:10px;padding:10px 6px 4px;display:grid;gap:10px}
+    .link{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.92);
+      text-decoration:none;
+      transition:transform .12s ease, background .12s ease;
+    }
+    .link:hover{transform:translateY(-1px);background:#fff}
+    .link span{color:var(--muted2);font-size:13px}
+    .link strong{font-size:13px}
+    .chev{color:rgba(18,24,38,.55)}
+
+    .side-nav{
+      padding:10px 10px 14px;
+      display:flex;flex-wrap:wrap;gap:10px;
+      border-top:1px solid var(--border);
+      background:rgba(255,255,255,.55);
+    }
+    .navbtn{
+      text-decoration:none;
+      color:var(--text);
+      font-weight:800;
+      font-size:12px;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.85);
+      transition:.15s ease;
+    }
+    .navbtn:hover{background:#fff}
+    .navbtn.active{border-color:rgba(79,70,229,.35);background:linear-gradient(90deg, rgba(79,70,229,.12), rgba(2,132,199,.08))}
+
+    /* Main */
+    .main{
+      border:1px solid var(--border);
+      border-radius:var(--radius2);
+      background:rgba(255,255,255,.72);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero{
+      padding:20px 20px 14px;
+      border-bottom:1px solid var(--border);
+      background:
+        radial-gradient(900px 300px at 30% -10%, rgba(5,150,105,.10), transparent 60%),
+        radial-gradient(900px 300px at 90% 0%, rgba(79,70,229,.12), transparent 65%);
+    }
+    .hero h2{margin:0;font-size:14px;color:var(--muted);font-weight:800;letter-spacing:.2px;text-transform:uppercase}
+    .hero p{margin:10px 0 0;color:var(--muted);font-size:14px;line-height:1.65;max-width:72ch}
+
+    section{padding:18px 20px}
+    .section-title{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:18px;letter-spacing:.2px}
+    .badge{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(79,70,229,.12)}
+
+    .exp{display:grid;gap:14px}
+    .exp-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+    .roleline{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline}
+    .roleline .rtitle{font-weight:900}
+    .roleline .company{color:var(--muted);font-weight:800}
+    .dates{margin-top:6px;color:var(--muted2);font-size:12px;font-weight:700}
+    .summary{margin:10px 0 0;color:var(--text);font-size:14px;line-height:1.6}
+
+    details{margin-top:10px}
+    details>summary{
+      list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;
+      border-radius:999px;padding:9px 12px;font-weight:900;font-size:12px;
+      border:1px solid rgba(79,70,229,.25);
+      background:linear-gradient(90deg, rgba(79,70,229,.10), rgba(2,132,199,.06));
+      user-select:none;
     }
     details>summary::-webkit-details-marker{display:none}
-    details[open]>summary{background:#3e93c6}
-    .detail-list{margin:10px 0 0;padding-left:18px;font-size:14px}
-    .detail-list li{margin:6px 0}
+    details[open]>summary{border-color:rgba(5,150,105,.25);background:linear-gradient(90deg, rgba(5,150,105,.10), rgba(2,132,199,.06))}
+    ul{margin:10px 0 0;padding-left:18px;color:var(--muted);line-height:1.7;font-size:14px}
+    li{margin:6px 0}
 
-    /* Grid */
-    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
     .col-6{grid-column:span 12}
-    @media(min-width:800px){.col-6{grid-column:span 6}}
+    @media(min-width:900px){.col-6{grid-column:span 6}}
 
-    .project{
-      background:#fff;
-      border:1px solid var(--border);
-      border-radius:16px;
-      padding:18px;
-      box-shadow:var(--shadow);
-      transition:transform .15s ease;
-      font-size:14px;
-    }
-    .project:hover{transform:translateY(-2px)}
-    .project h3{margin-top:0;font-size:16px}
-    .project a{color:var(--accent);font-weight:600;text-decoration:none;font-size:14px;display:inline-block;margin-top:6px}
+    .project{border:1px solid var(--border);border-radius:var(--radius);background:#fff;padding:16px;box-shadow:0 10px 24px rgba(18,24,38,.06)}
+    .project h3{margin:0 0 8px;font-size:15px}
+    .project p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+    .meta{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+    .chip{font-size:12px;padding:8px 10px;border-radius:999px;border:1px solid var(--border);background:rgba(247,249,255,.9);color:var(--text)}
+    .project a{display:inline-flex;margin-top:12px;text-decoration:none;font-weight:900;font-size:12.5px;gap:8px;align-items:center;color:#fff;padding:10px 12px;border-radius:12px;border:1px solid rgba(79,70,229,.25);background:linear-gradient(90deg, rgba(79,70,229,.95), rgba(2,132,199,.85))}
+    .project a:hover{filter:brightness(.98)}
 
-    .kvs{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-    .tag{
-      background:#fff;
-      border:1px solid var(--border);
-      padding:8px 12px;
-      border-radius:999px;
-      font-size:13px;
-      color:#1f2a33
-    }
+    .card{border:1px solid var(--border);border-radius:var(--radius);background:#fff;padding:16px;box-shadow:0 10px 24px rgba(18,24,38,.06)}
+    .kvs{display:flex;flex-wrap:wrap;gap:10px}
+    .tag{border:1px solid var(--border);background:rgba(247,249,255,.9);padding:10px 12px;border-radius:999px;font-size:12px;color:var(--muted)}
 
-    /* Reveal */
-    .reveal{opacity:0;animation:fadeIn .7s ease forwards}
-    @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-
-    footer{text-align:center;color:var(--muted);padding:32px 0 60px;font-size:13px}
+    footer{padding:18px 20px 22px;border-top:1px solid var(--border);color:var(--muted2);font-size:12px;font-weight:700;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </style>
 </head>
+
 <body>
-  <div class="nav">
-    <div class="nav-inner">
-      <a href="#experience" class="active">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#education">Education</a>
-      <a href="#skills">Skills</a>
-      <a href="#certs">Certifications</a>
+  <div class="wrap">
+    <div class="layout">
+
+      <!-- SIDEBAR -->
+      <aside class="side">
+        <div class="side-top">
+          <h1 class="name">Jacob Nory</h1>
+          
+        </div>
+
+        <div class="side-body">
+          <div class="pill-row">
+            <span class="pill"><span class="dot"></span> Miami, FL</span>
+            <span class="pill"><span class="dot" style="background:var(--accent2);box-shadow:0 0 0 4px rgba(5,150,105,.14)"></span> Open to roles</span>
+          </div>
+
+          <div class="links">
+            <a class="link" href="mailto:JNory97@gmail.com">
+              <div>
+                <strong>Email</strong><br/>
+                <span>JNory97@gmail.com</span>
+              </div>
+              <span class="chev">↗</span>
+            </a>
+            <a class="link" href="tel:+16788609296">
+              <div>
+                <strong>Phone</strong><br/>
+                <span>678-860-9296</span>
+              </div>
+              <span class="chev">↗</span>
+            </a>
+            <a class="link" href="https://www.linkedin.com/in/ynory/" target="_blank" rel="noopener">
+              <div>
+                <strong>LinkedIn</strong><br/>
+                <span>linkedin.com/in/ynory</span>
+              </div>
+              <span class="chev">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <nav class="side-nav">
+          <a class="navbtn active" href="#experience">Experience</a>
+          <a class="navbtn" href="#projects">Projects</a>
+          <a class="navbtn" href="#education">Education</a>
+          <a class="navbtn" href="#skills">Skills</a>
+          <a class="navbtn" href="#certs">Certifications</a>
+        </nav>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="main">
+        
+
+        <!-- EXPERIENCE -->
+        <section id="experience">
+          <h2 class="section-title"><span class="badge"></span> Professional Experience</h2>
+
+          <div class="exp">
+            <div class="exp-card">
+              <div class="roleline">
+                <span class="rtitle">Assistant Project Manager</span> ·
+                <span class="company">Liberty</span>
+              </div>
+              <div class="dates">November 2025 – Present</div>
+              <p class="summary">
+                Support day-to-day project execution with direct ownership of scheduling, financial controls, contract administration, change orders, and documentation workflows.
+              </p>
+              <details>
+                <summary>See more</summary>
+                <ul>
+                  <li>Lead project execution by sequencing work and adjusting weekly and monthly schedules to reflect scope changes and key milestones.</li>
+                  <li>Control project finances by maintaining cost logs, reviewing 100+ invoices monthly, and preparing monthly cost forecasts.</li>
+                  <li>Review, execute, and administer new and existing contracts while managing RFIs, submittals, revised drawings, and daily logs to ensure contractual and scope compliance.</li>
+                  <li>Increase profitability by identifying scope gaps and contract entitlements, developing new scopes of work and quantity takeoffs, and generating an average of four change orders per month.</li>
+                  <li>Manage project administration by preparing meeting agendas, recording minutes, and coordinating with internal teams and trade partners.</li>
+                  <li>Improve workflows by developing web-based tools for punchlist tracking and meeting coordination, increasing visibility and accountability across teams.</li>
+                </ul>
+              </details>
+            </div>
+
+            <div class="exp-card">
+              <div class="roleline">
+                <span class="rtitle">Founder</span> ·
+                <span class="company">EZ-CleanGO</span>
+              </div>
+              <div class="dates">March 2025 – November 2025</div>
+              <p class="summary">
+                Founder of a modern residential & commercial cleaning platform focused on automation, convenience, and scalable operations.
+              </p>
+              <details>
+                <summary>See more</summary>
+                <ul>
+                  <li>Built a fully automated platform with multistep booking forms, responsive UI, calendar scheduling systems, and a dynamic service configurator.</li>
+                  <li>Integrated Stripe payments and built AWS-based automation workflows (SES/Lambda) for confirmations, customer intake, scheduling, and internal task routing.</li>
+                  <li>Designed all service categories, pricing structures, packages, and upsells while optimizing the customer journey for higher conversion and retention.</li>
+                  <li>Managed full-cycle business operations, including sales, daily scheduling, vendor coordination, customer support, accounting, and quality control.</li>
+                  <li>Developed and executed marketing strategies (local SEO, landing pages, Google Business, social media) to drive customer acquisition and brand awareness.</li>
+                  <li>Oversaw hiring and vendor onboarding, handling outreach, negotiations, and relationship management.</li>
+                  <li>Operated as a full-stack founder — managing product, marketing, operations, sales, finance, and customer experience single-handedly.</li>
+                </ul>
+              </details>
+            </div>
+
+            <div class="exp-card">
+              <div class="roleline">
+                <span class="rtitle">Project Engineer</span> ·
+                <span class="company">KD Construction</span>
+              </div>
+              <div class="dates">May 2024 – August 2025</div>
+              <p class="summary">
+                Supported daily operations, financial accuracy, procurement, and scheduling with a focus on data quality and efficiency.
+              </p>
+              <details>
+                <summary>See more</summary>
+                <ul>
+                  <li>Managed high-volume operational data, processing 50+ records weekly and ensuring 100% accuracy in cost coding and documentation.</li>
+                  <li>Oversaw procurement cycles and coordinated delivery of materials valued at $10,000+ per week, preventing workflow delays.</li>
+                  <li>Reviewed and validated 60+ operational documents to ensure clarity, compliance, and readiness for cross-team use.</li>
+                  <li>Collaborated with multiple departments to resolve 30+ workflow or process issues, improving turnaround time and operational efficiency.</li>
+                  <li>Produced monthly forward-looking schedules aligned with key milestones and dependencies.</li>
+                  <li>Improved internal data collection processes by 90%, reducing forecasting errors by 10% and strengthening reporting reliability.</li>
+                </ul>
+              </details>
+            </div>
+
+            <div class="exp-card">
+              <div class="roleline">
+                <span class="rtitle">Assistant Project Manager</span> ·
+                <span class="company">Lakeshore Engineering</span>
+              </div>
+              <div class="dates">May 2023 – May 2024</div>
+              <p class="summary">
+                Coordinated day-to-day operations, documentation, and vendor relationships across multiple active projects.
+              </p>
+              <details>
+                <summary>See more</summary>
+                <ul>
+                  <li>Coordinated day-to-day operations across six active projects, ensuring alignment with requirements and timely completion of tasks.</li>
+                  <li>Managed document review and submission cycles, achieving a 95% approval rate through improved quality control and version management.</li>
+                  <li>Conducted regular site and operations check-ins to document progress and maintain accurate reporting.</li>
+                  <li>Assisted with cost tracking, budgeting, and schedule development to support ongoing and upcoming initiatives.</li>
+                  <li>Led procurement communications and vendor coordination, achieving a 10% cost reduction through strategic negotiation.</li>
+                  <li>Supported bidding processes by preparing documentation and coordinating information flow among key team members.</li>
+                </ul>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects">
+          <h2 class="section-title"><span class="badge"></span> Projects</h2>
+
+          <div class="grid">
+            <div class="col-6">
+              <div class="project">
+                <h3>Integrated Command & Communications Center at Lightspeed (IC3)</h3>
+                <p>
+                  Mission-critical emergency operations hub delivered via design-build for Miami-Dade County in Sweetwater, FL.
+                  Scope includes a new 12-story office/parking structure (300,000 SF) with 1,600+ parking bays, a protected pedestrian bridge,
+                  and renovations / shell fit-out to the existing facility to add 100,000+ SF of office space.
+                </p>
+                <div class="meta">
+                  <span class="chip">Owner: Miami-Dade County</span>
+                  <span class="chip">Architect: Gensler</span>
+                  <span class="chip">12-story office/garage</span>
+                  <span class="chip">300,000 SF</span>
+                  <span class="chip">1,600+ bays</span>
+                  <span class="chip">Bridge + Renovation</span>
+                </div>
+                <a href="https://suffolk.com/project/integrated-command-communications-center-at-lightspeed/" target="_blank" rel="noopener">View project overview ↗</a>
+              </div>
+            </div>
+
+            <div class="col-6">
+              <div class="project">
+                <h3>Completion List Tracker (Web Tool)</h3>
+                <p>Web-based tracker built to improve punchlist visibility and accountability with a clean, contractor-friendly interface.</p>
+                <div class="meta">
+                  <span class="chip">Punchlist workflow</span>
+                  <span class="chip">Accountability</span>
+                  <span class="chip">Visualization</span>
+                </div>
+                <a href="https://libertycompany.github.io/CompletionList/#" target="_blank" rel="noopener">Open tool ↗</a>
+              </div>
+            </div>
+
+            <div class="col-6">
+              <div class="project">
+                <h3>One Liberty (Meeting & Coordination Hub)</h3>
+                <p>Centralized coordination hub built to improve meeting organization, clarity of action items, and stakeholder alignment.</p>
+                <div class="meta">
+                  <span class="chip">Meeting coordination</span>
+                  <span class="chip">Action items</span>
+                  <span class="chip">Process improvement</span>
+                </div>
+                <a href="https://libertycompany.github.io/One-Liberty/#s=landing" target="_blank" rel="noopener">Open hub ↗</a>
+              </div>
+            </div>
+
+            <div class="col-6">
+              <div class="project">
+                <h3>Startup: Multi-Step Form Web App</h3>
+                <p>Responsive multi-step flow using HTML, CSS, JS with validation and state management.</p>
+                <div class="meta">
+                  <span class="chip">HTML/CSS/JS</span>
+                  <span class="chip">Validation</span>
+                  <span class="chip">State management</span>
+                </div>
+                <a href="https://github.com/JacobNory/Multistep-form" target="_blank" rel="noopener">GitHub Repository ↗</a>
+                <a href="https://www.ez-cleango.com/booking" target="_blank" rel="noopener" style="margin-left:10px">Test it out ↗</a>
+              </div>
+            </div>
+
+            <div class="col-6">
+              <div class="project">
+                <h3>Statistical Arbitrage Trading Bot</h3>
+                <p>Automated Python pairs-trading bot with live data, stats engine, and order execution; deployed on AWS EC2; Slack notifications.</p>
+                <div class="meta">
+                  <span class="chip">Python</span>
+                  <span class="chip">AWS EC2</span>
+                  <span class="chip">Automation</span>
+                </div>
+                <a href="https://github.com/JacobNory/Statistical-Arbitrage---Trading-Bot.git" target="_blank" rel="noopener">GitHub Repository ↗</a>
+              </div>
+            </div>
+
+            <div class="col-6">
+              <div class="project">
+                <h3>MMM Strategy — Quant Model</h3>
+                <p>Statistical (mean/median/mode) & volatility-based forecasting; automated pipelines & performance analytics.</p>
+                <div class="meta">
+                  <span class="chip">Research</span>
+                  <span class="chip">Stats</span>
+                  <span class="chip">Analytics</span>
+                </div>
+                <a href="https://github.com/JacobNory/MMM-Trading-Strategy.git" target="_blank" rel="noopener">GitHub Repository ↗</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section id="education">
+          <h2 class="section-title"><span class="badge"></span> Education</h2>
+          <div class="card">
+            <strong>Georgia State University — Atlanta, GA</strong>
+            <div style="margin-top:8px;color:var(--muted)">Bachelor of Science (May 2019 – July 2022)</div>
+            <div style="margin-top:6px;color:var(--muted)">Dean’s List: Spring, Summer, Fall 2020</div>
+          </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+          <h2 class="section-title"><span class="badge"></span> Skills</h2>
+          <div class="card">
+            <div style="color:var(--text);line-height:1.7"><strong>Skills:</strong> Procore, Bluebeam, Primavera P6, Microsoft Office Suite, On-Screen Takeoff, Estimating, Reading Blueprints, Bidding, RFIs, Submittals, Change Orders, Scheduling, Contract Administration, PLANiT, HammerTech</div>
+          </div>
+          <div style="height:12px"></div>
+          <div class="card">
+            <div class="kvs">
+              <span class="tag">Project Management</span>
+              <span class="tag">Process Optimization</span>
+              <span class="tag">Scheduling & Planning</span>
+              <span class="tag">Document Control</span>
+              <span class="tag">Contract Administration</span>
+              <span class="tag">Cost Logs</span>
+              <span class="tag">Invoice Review</span>
+              <span class="tag">Forecasting</span>
+              <span class="tag">RFI Management</span>
+              <span class="tag">Submittal Review</span>
+              <span class="tag">Change Orders</span>
+              <span class="tag">Punchlist / Closeout</span>
+              <span class="tag">Vendor Management</span>
+              <span class="tag">Stakeholder Communication</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- CERTS -->
+        <section id="certs">
+          <h2 class="section-title"><span class="badge"></span> Certifications</h2>
+          <div class="card">
+            <ul style="margin:0;padding-left:18px">
+              <li><strong>Project Manager Certification</strong> — Microsoft & LinkedIn (2023)</li>
+              <li><strong>Data Analyst Certification</strong> — Microsoft & LinkedIn (2023)</li>
+              <li><strong>Construction Management Specialization</strong> — Columbia University (2022–2023)</li>
+              <li><strong>Procore Certified: Project Manager</strong> (2023)</li>
+            </ul>
+          </div>
+        </section>
+
+        <footer>
+          <span>© <span id="year"></span> Jacob Nory · Built for GitHub Pages</span>
+          <span>Last updated: <span id="today"></span></span>
+        </footer>
+      </main>
+
     </div>
   </div>
 
-  <div class="container">
-    <header class="reveal">
-      <h1 class="name">Jacob Nory</h1>
-      <div class="contact">
-        Miami, FL ·
-        <a href="mailto:JNory97@gmail.com">JNory97@gmail.com</a> ·
-        <a href="tel:+16788609296">678-860-9296</a> ·
-        <a href="https://www.linkedin.com/in/ynory/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </header>
-
-    <!-- EXPERIENCE -->
-    <section id="experience" class="reveal">
-      <h2 class="section-title"><span class="dot"></span> Professional Experience</h2>
-      <div class="timeline">
-
-        <!-- EZ-CleanGO -->
-        <div class="tl-item">
-          <div class="tl-bullet"></div>
-          <div class="tl-content">
-            <div class="role">
-              <span class="title">Founder</span> ·
-              <span class="company">EZ-CleanGO</span>
-            </div>
-            <div class="dates">March 2025 – Present</div>
-            <p class="summary">
-              Founder of a modern residential & commercial cleaning platform focused on automation, convenience, and scalable operations.
-            </p>
-            <details>
-              <summary>See more</summary>
-              <ul class="detail-list">
-                <li>Built a fully automated platform with multistep booking forms, responsive UI, calendar scheduling systems, and a dynamic service configurator.</li>
-                <li>Integrated Stripe payments and built AWS-based automation workflows (SES/Lambda) for confirmations, customer intake, scheduling, and internal task routing.</li>
-                <li>Designed all service categories, pricing structures, packages, and upsells while optimizing the customer journey for higher conversion and retention.</li>
-                <li>Managed full-cycle business operations, including sales, daily scheduling, vendor coordination, customer support, accounting, and quality control.</li>
-                <li>Developed and executed marketing strategies (local SEO, landing pages, Google Business, social media) to drive customer acquisition and brand awareness.</li>
-                <li>Oversaw hiring and vendor onboarding, handling outreach, negotiations, and relationship management.</li>
-                <li>Operated as a full-stack founder — managing product, marketing, operations, sales, finance, and customer experience single-handedly.</li>
-              </ul>
-            </details>
-          </div>
-        </div>
-
-        <!-- KD Construction -->
-        <div class="tl-item">
-          <div class="tl-bullet"></div>
-          <div class="tl-content">
-            <div class="role">
-              <span class="title">Project Engineer</span> ·
-              <span class="company">KD Construction</span>
-            </div>
-            <div class="dates">May 2024 – August 2025</div>
-            <p class="summary">
-              Supported daily operations, financial accuracy, procurement, and scheduling with a focus on data quality and efficiency.
-            </p>
-            <details>
-              <summary>See more</summary>
-              <ul class="detail-list">
-                <li>Managed high-volume operational data, processing 50+ records weekly and ensuring 100% accuracy in cost coding and documentation.</li>
-                <li>Oversaw procurement cycles and coordinated delivery of materials valued at $10,000+ per week, preventing workflow delays.</li>
-                <li>Reviewed and validated 60+ operational documents to ensure clarity, compliance, and readiness for cross-team use.</li>
-                <li>Collaborated with multiple departments to resolve 30+ workflow or process issues, improving turnaround time and operational efficiency.</li>
-                <li>Produced monthly forward-looking schedules aligned with key milestones and dependencies.</li>
-                <li>Improved internal data collection processes by 90%, reducing forecasting errors by 10% and strengthening reporting reliability.</li>
-              </ul>
-            </details>
-          </div>
-        </div>
-
-        <!-- Lakeshore Engineering -->
-        <div class="tl-item">
-          <div class="tl-bullet"></div>
-          <div class="tl-content">
-            <div class="role">
-              <span class="title">Assistant Project Manager</span> ·
-              <span class="company">Lakeshore Engineering</span>
-            </div>
-            <div class="dates">May 2023 – May 2024</div>
-            <p class="summary">
-              Coordinated day-to-day operations, documentation, and vendor relationships across multiple active projects.
-            </p>
-            <details>
-              <summary>See more</summary>
-              <ul class="detail-list">
-                <li>Coordinated day-to-day operations across six active projects, ensuring alignment with requirements and timely completion of tasks.</li>
-                <li>Managed document review and submission cycles, achieving a 95% approval rate through improved quality control and version management.</li>
-                <li>Conducted regular site and operations check-ins to document progress and maintain accurate reporting.</li>
-                <li>Assisted with cost tracking, budgeting, and schedule development to support ongoing and upcoming initiatives.</li>
-                <li>Led procurement communications and vendor coordination, achieving a 10% cost reduction through strategic negotiation.</li>
-                <li>Supported bidding processes by preparing documentation and coordinating information flow among key team members.</li>
-              </ul>
-            </details>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects" class="reveal">
-      <h2 class="section-title"><span class="dot"></span> Projects</h2>
-
-      <div class="card" style="margin:22px 0 16px"><strong>Personal Projects</strong></div>
-      <div class="grid">
-        <div class="col-6">
-          <div class="project">
-            <h3>Startup: Multi-Step Form Web App</h3>
-            <p>Responsive multi-step flow using HTML, CSS, JS with validation and state management.</p>
-            <a href="https://github.com/JacobNory/Multistep-form" target="_blank" rel="noopener">GitHub Repository →</a>
-            <a href="https://www.ez-cleango.com/booking" target="_blank" rel="noopener">Test it Out!! →</a>
-          </div>
-        </div>
-        <div class="col-6">
-          <div class="project">
-            <h3>Statistical Arbitrage Trading Bot</h3>
-            <p>Automated Python pairs-trading bot with live data, stats engine, and order execution; deployed on AWS EC2; Slack notifications.</p>
-            <a href="https://github.com/JacobNory/Statistical-Arbitrage---Trading-Bot.git" target="_blank" rel="noopener">GitHub Repository →</a>
-          </div>
-        </div>
-        <div class="col-6">
-          <div class="project">
-            <h3>MMM Strategy — Quant Model</h3>
-            <p>Statistical (mean/median/mode) & volatility-based forecasting; automated pipelines & performance analytics.</p>
-            <a href="https://github.com/JacobNory/MMM-Trading-Strategy.git" target="_blank" rel="noopener">GitHub Repository →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EDUCATION -->
-    <section id="education" class="reveal">
-      <h2 class="section-title"><span class="dot"></span> Education</h2>
-      <div class="grid">
-        <div class="col-6">
-          <div class="project">
-            <h3>Georgia State University — Atlanta, GA</h3>
-            <p><strong>Bachelor of Science</strong> (May 2019 – July 2022)</p>
-            <p>Dean’s List: Spring, Summer, Fall 2020</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills" class="reveal">
-      <h2 class="section-title"><span class="dot"></span> Skills</h2>
-      <div class="card">
-        <div class="kvs">
-          <span class="tag">Project Management</span>
-          <span class="tag">Process Optimization</span>
-          <span class="tag">Resource & Timeline Management</span>
-          <span class="tag">Vendor & Stakeholder Management</span>
-          <span class="tag">Requirements Documentation</span>
-          <span class="tag">Customer Experience</span>
-          <span class="tag">Scheduling & Planning</span>
-          <span class="tag">Stripe Integration</span>
-          <span class="tag">AWS (SES & Lambda)</span>
-          <span class="tag">CRM Systems</span>
-          <span class="tag">Workflow Automation</span>
-          <span class="tag">Data Analysis (Excel/Sheets)</span>
-          <span class="tag">UI/UX Fundamentals</span>
-          <span class="tag">Leadership</span>
-          <span class="tag">Communication</span>
-          <span class="tag">Problem-Solving</span>
-          <span class="tag">Strategic Thinking</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- CERTS -->
-    <section id="certs" class="reveal">
-      <h2 class="section-title"><span class="dot"></span> Certifications</h2>
-      <div class="card">
-        <ul>
-          <li><strong>Project Manager Certification</strong> — Microsoft & LinkedIn (2023)</li>
-          <li><strong>Data Analyst Certification</strong> — Microsoft & LinkedIn (2023)</li>
-        </ul>
-      </div>
-    </section>
-
-    <footer>© <span id="year"></span> Jacob Nory · Built for GitHub Pages</footer>
-  </div>
-
   <script>
-    const links=[...document.querySelectorAll('.nav a')];
+    const links=[...document.querySelectorAll('.side-nav .navbtn')];
     window.addEventListener('scroll',()=>{
-      const fromTop=window.scrollY+110;
+      const fromTop=window.scrollY+140;
       links.forEach(link=>{
         const section=document.querySelector(link.getAttribute('href'));
         if(section && section.offsetTop<=fromTop && section.offsetTop+section.offsetHeight>fromTop){
@@ -401,7 +503,10 @@
         }
       });
     });
-    document.getElementById('year').textContent=new Date().getFullYear();
+
+    const now=new Date();
+    document.getElementById('year').textContent=now.getFullYear();
+    document.getElementById('today').textContent=now.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'2-digit'});
   </script>
 </body>
 </html>
